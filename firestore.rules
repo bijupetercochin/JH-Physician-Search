@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: searchLogs
+    // Document ID: auto-generated
+    // Fields:
+    //   - date: timestamp (required) - When the search was performed
+    //   - recordsSearched: number (required) - Total names in search
+    //   - userEmail: string (required, email format) - User who searched
+    //   - verifiedEmailsFound: number (required) - Count of direct emails
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "biju.petercochin@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidSearchLog(data) {
+      return data.keys().hasAll(['date', 'recordsSearched', 'userEmail', 'verifiedEmailsFound']) &&
+             data.date is timestamp &&
+             data.recordsSearched is number &&
+             data.userEmail is string &&
+             data.verifiedEmailsFound is number;
+    }
+
+    match /searchLogs/{logId} {
+      // Any authenticated user can create a log
+      allow create: if isAuthenticated() && isValidSearchLog(request.resource.data);
+      
+      // Only the admin (Biju Peter) can read the logs for reporting
+      allow read: if isAdmin();
+      
+      // Logs should not be updated or deleted
+      allow update, delete: if false;
+    }
+  }
+}

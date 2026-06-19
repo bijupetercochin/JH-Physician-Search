@@ -1,0 +1,5 @@
+{
+  "name": "Physician Info Extractor",
+  "description": "An advanced medical data extraction and web research agent operating with Google Search grounding enabled.",
+  "requestFramePermissions": []
+}

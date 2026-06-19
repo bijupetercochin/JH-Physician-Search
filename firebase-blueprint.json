@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "SearchLog": {
+      "title": "Search Log",
+      "description": "Records details of each search performed by a user.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the search was performed."
+        },
+        "recordsSearched": {
+          "type": "integer",
+          "description": "The number of physician names provided in the search."
+        },
+        "userEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "The email of the user who performed the search."
+        },
+        "verifiedEmailsFound": {
+          "type": "integer",
+          "description": "The count of verified emails found during the search."
+        },
+        "totalEmailsFound": {
+          "type": "integer",
+          "description": "The total count of emails (verified + assumed) found."
+        },
+        "npiFound": {
+          "type": "integer",
+          "description": "The count of NPI records successfully identified."
+        },
+        "projectName": {
+          "type": "string",
+          "enum": ["JH", "NL", "RC"],
+          "description": "The project name associated with the search."
+        }
+      },
+      "required": ["date", "recordsSearched", "userEmail", "verifiedEmailsFound", "totalEmailsFound", "npiFound", "projectName"]
+    }
+  },
+  "firestore": {
+    "/searchLogs/{logId}": {
+      "schema": "SearchLog",
+      "description": "Collection of search logs."
+    }
+  }
+}
